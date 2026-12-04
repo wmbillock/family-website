@@ -7,7 +7,7 @@ class ExporterTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.db=E.database(pathlib.Path(self.temp.name)/'state.sqlite3')
         self.checked=E.utc();self.revision='a'*40
-        self.run={'path':E.WORKFLOW,'head_branch':'master','status':'completed','conclusion':'success','head_sha':self.revision,'id':123,'event':'push'}
+        self.run={'path':E.WORKFLOW,'head_branch':'main','status':'completed','conclusion':'success','head_sha':self.revision,'id':123,'event':'push'}
         self.jobs={'jobs':[{'conclusion':'success','steps':[{'name':'Verify source revision','conclusion':'success'},{'name':'Validate queue and check live output','conclusion':'success','completed_at':self.checked}]}]}
         self.release={'sourceVerified':True,'sourceRevision':self.revision}
         self.changed={'files':[{'filename':'billock-org/src/components/people/Activity.jsx'}]}
@@ -86,20 +86,20 @@ class SourceBindingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run=lambda *a,cwd=None:sp.run(['git',*a],cwd=cwd,check=True,capture_output=True,text=True).stdout.strip()
             origin=os.path.join(d,'origin.git');work=os.path.join(d,'work');clone=os.path.join(d,'clone')
-            run('init','--quiet','--bare','--initial-branch=master',origin);run('clone','--quiet',origin,work)
+            run('init','--quiet','--bare','--initial-branch=main',origin);run('clone','--quiet',origin,work)
             feed=os.path.join(work,E.FEED);os.makedirs(os.path.dirname(feed));open(feed,'w').write('{"old":true}\n')
-            run('add','-A',cwd=work);run('-c','user.name=t','-c','user.email=t@example.invalid','commit','--quiet','-m','seed',cwd=work);run('push','--quiet','origin','HEAD:master',cwd=work)
+            run('add','-A',cwd=work);run('-c','user.name=t','-c','user.email=t@example.invalid','commit','--quiet','-m','seed',cwd=work);run('push','--quiet','origin','HEAD:main',cwd=work)
             blob=run('rev-parse','HEAD:'+E.FEED,cwd=work)
             old=E.REMOTE;E.REMOTE=origin
             try:
-                body={'message':'Refresh verified public website activity','content':b64.b64encode(b'{"new":true}\n').decode(),'sha':blob,'branch':'master'}
+                body={'message':'Refresh verified public website activity','content':b64.b64encode(b'{"new":true}\n').decode(),'sha':blob,'branch':'main'}
                 out=E.push_feed(body,clone)
-                self.assertEqual(run('--git-dir',origin,'rev-parse','master'),out['commit']['sha'])
-                self.assertEqual(run('--git-dir',origin,'show','master:'+E.FEED),'{"new":true}')
+                self.assertEqual(run('--git-dir',origin,'rev-parse','main'),out['commit']['sha'])
+                self.assertEqual(run('--git-dir',origin,'show','main:'+E.FEED),'{"new":true}')
                 with self.assertRaises(RuntimeError):E.push_feed(body,clone)   # stale blob sha: refused, nothing pushed
-                self.assertEqual(run('--git-dir',origin,'rev-parse','master'),out['commit']['sha'])
+                self.assertEqual(run('--git-dir',origin,'rev-parse','main'),out['commit']['sha'])
             finally:E.REMOTE=old
-        with self.assertRaises(RuntimeError):E.gh('repos/someone/else/contents/x',{'branch':'master'})
+        with self.assertRaises(RuntimeError):E.gh('repos/someone/else/contents/x',{'branch':'main'})
         with self.assertRaises(RuntimeError):E.gh('user')
 
     def test_unchanged_feed_is_not_republished_inside_the_heartbeat(self):
@@ -117,7 +117,7 @@ class SourceBindingTests(unittest.TestCase):
             finally:db.close()
 
     def test_old_or_scheduled_workflows_are_not_evidence(self):
-        checked=E.utc();run={'path':E.WORKFLOW,'head_branch':'master','status':'completed','conclusion':'success','head_sha':'a'*40,'id':123,'event':'push'}
+        checked=E.utc();run={'path':E.WORKFLOW,'head_branch':'main','status':'completed','conclusion':'success','head_sha':'a'*40,'id':123,'event':'push'}
         jobs={'jobs':[{'conclusion':'success','steps':[{'name':'Validate queue and check live output','conclusion':'success','completed_at':checked}]}]}
         changed={'files':[{'filename':'source.js'}]}
         self.assertIsNone(E.verified(run,jobs,changed,checked,{'sourceVerified':False,'sourceRevision':'a'*40}))

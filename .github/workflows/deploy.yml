@@ -1,7 +1,7 @@
 name: Build & Deploy
 on:
   push:
-    branches: [master]
+    branches: [main]
   schedule:
     # One durable queue worker. Off the top of the hour; GitHub timing is best-effort.
     - cron: '2-59/5 * * * *'
@@ -20,8 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Queued workers process current master rather than an older scheduled SHA.
-          ref: master
+          # Queued workers process current main rather than an older scheduled SHA.
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

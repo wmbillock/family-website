@@ -46,24 +46,24 @@ def git(*args, cwd=None):
     return result.stdout.strip()
 
 def push_feed(body, clone=None):
-    """The one write: replace the feed file on master, only if the remote blob is still the one we read."""
+    """The one write: replace the feed file on main, only if the remote blob is still the one we read."""
     clone = pathlib.Path(clone or CLONE)
     if not (clone / '.git').is_dir():
         clone.parent.mkdir(parents=True, exist_ok=True)
-        git('clone', '--quiet', '--depth', '1', '--branch', 'master', REMOTE, str(clone))
+        git('clone', '--quiet', '--depth', '1', '--branch', 'main', REMOTE, str(clone))
     else:
-        git('fetch', '--quiet', '--depth', '1', 'origin', 'master', cwd=clone)
+        git('fetch', '--quiet', '--depth', '1', 'origin', 'main', cwd=clone)
         git('reset', '--quiet', '--hard', 'FETCH_HEAD', cwd=clone)
     if git('rev-parse', 'HEAD:' + FEED, cwd=clone) != body.get('sha'): raise RuntimeError('GitHub transport unavailable')
     (clone / FEED).write_bytes(base64.b64decode(body['content']))
     git('-c', 'user.name=Willow', '-c', 'user.email=wmbillock@users.noreply.github.com', 'commit', '--quiet', '-m', str(body.get('message') or 'Refresh verified public website activity'), '--', FEED, cwd=clone)
-    git('push', '--quiet', 'origin', 'HEAD:master', cwd=clone)
+    git('push', '--quiet', 'origin', 'HEAD:main', cwd=clone)
     return {'commit': {'sha': git('rev-parse', 'HEAD', cwd=clone)}}
 
 def gh(endpoint, body=None):
     """GitHub transport without a stored token: public reads over HTTPS, the feed write as a git push over SSH."""
     if body is not None:
-        if endpoint != 'repos/' + REPO + '/contents/' + FEED or body.get('branch') != 'master': raise RuntimeError('Unsupported write')
+        if endpoint != 'repos/' + REPO + '/contents/' + FEED or body.get('branch') != 'main': raise RuntimeError('Unsupported write')
         return push_feed(body)
     if not re.fullmatch(r'repos/' + re.escape(REPO) + r'/[A-Za-z0-9_./?=&-]+', endpoint): raise RuntimeError('Unsupported read')
     request = urllib.request.Request(API + endpoint, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'billock-activity-exporter'}, method='GET')
@@ -79,7 +79,7 @@ def verified(run, jobs, changed, checked, release):
     Opaque original IDs/revisions/evidence stay private. Ignore feed-only commits
     so publication never produces an activity feedback loop.
     """
-    if run.get('path') != WORKFLOW or run.get('head_branch') != 'master' or run.get('event')!='push' or run.get('status')!='completed' or run.get('conclusion')!='success': return None
+    if run.get('path') != WORKFLOW or run.get('head_branch') != 'main' or run.get('event')!='push' or run.get('status')!='completed' or run.get('conclusion')!='success': return None
     revision=run.get('head_sha','')
     if len(revision)!=40 or any(c not in '0123456789abcdef' for c in revision): return None
     files=[f.get('filename') for f in changed.get('files',[])]
@@ -189,11 +189,11 @@ def enqueue(db, feed):
     db.commit();return digest,payload
 
 def publish(db, digest, payload, api=gh, read_live=None):
-    remote=api('repos/'+REPO+'/contents/'+FEED+'?ref=master')
+    remote=api('repos/'+REPO+'/contents/'+FEED+'?ref=main')
     current=base64.b64decode(remote['content']).decode()
     commit=None
     if sha(current)!=digest:
-        response=api('repos/'+REPO+'/contents/'+FEED,{'message':'Refresh verified public website activity','content':base64.b64encode(payload.encode()).decode(),'sha':remote['sha'],'branch':'master'})
+        response=api('repos/'+REPO+'/contents/'+FEED,{'message':'Refresh verified public website activity','content':base64.b64encode(payload.encode()).decode(),'sha':remote['sha'],'branch':'main'})
         commit=response['commit']['sha']
         db.execute('UPDATE publications SET state=?,remote_commit=? WHERE digest=?',('submitted',commit,digest));db.commit()
     # A git API success is not a deployment receipt. A later tick verifies bytes.
