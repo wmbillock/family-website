@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T06:02:54.482Z",
-  "sourceObservedAt": "2026-12-06T06:02:54.482Z",
-  "lastSuccessAt": "2026-12-06T06:02:54.482Z",
+  "generatedAt": "2026-12-07T06:02:15.414Z",
+  "sourceObservedAt": "2026-12-07T06:02:15.414Z",
+  "lastSuccessAt": "2026-12-07T06:02:15.414Z",
   "health": "healthy",
   "events": [
     {
@@ -47,6 +47,48 @@
     }
   ],
   "chatter": [
+    {
+      "day": "2026-12-06",
+      "who": "euphonia",
+      "topic": "rooms",
+      "n": 46
+    },
+    {
+      "day": "2026-12-06",
+      "who": "codex",
+      "topic": "seats",
+      "n": 3547
+    },
+    {
+      "day": "2026-12-06",
+      "who": "polymath",
+      "topic": "seats",
+      "n": 2446
+    },
+    {
+      "day": "2026-12-06",
+      "who": "claude",
+      "topic": "seats",
+      "n": 2177
+    },
+    {
+      "day": "2026-12-06",
+      "who": "stagehand",
+      "topic": "red",
+      "n": 17
+    },
+    {
+      "day": "2026-12-06",
+      "who": "euphonia",
+      "topic": "refused",
+      "n": 5
+    },
+    {
+      "day": "2026-12-06",
+      "who": "euphonia",
+      "topic": "noanswer",
+      "n": 7222
+    },
     {
       "day": "2026-12-05",
       "who": "euphonia",
@@ -310,54 +352,6 @@
       "who": "euphonia",
       "topic": "noanswer",
       "n": 612
-    },
-    {
-      "day": "2026-11-29",
-      "who": "euphonia",
-      "topic": "merged",
-      "n": 5
-    },
-    {
-      "day": "2026-11-29",
-      "who": "euphonia",
-      "topic": "rooms",
-      "n": 19
-    },
-    {
-      "day": "2026-11-29",
-      "who": "polymath",
-      "topic": "seats",
-      "n": 956
-    },
-    {
-      "day": "2026-11-29",
-      "who": "claude",
-      "topic": "seats",
-      "n": 426
-    },
-    {
-      "day": "2026-11-29",
-      "who": "codex",
-      "topic": "seats",
-      "n": 332
-    },
-    {
-      "day": "2026-11-29",
-      "who": "stagehand",
-      "topic": "red",
-      "n": 11
-    },
-    {
-      "day": "2026-11-29",
-      "who": "euphonia",
-      "topic": "refused",
-      "n": 2
-    },
-    {
-      "day": "2026-11-29",
-      "who": "euphonia",
-      "topic": "noanswer",
-      "n": 329
     }
   ]
 }
