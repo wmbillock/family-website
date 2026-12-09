@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T06:03:25.240Z",
-  "sourceObservedAt": "2026-12-08T06:03:25.240Z",
-  "lastSuccessAt": "2026-12-08T06:03:25.240Z",
+  "generatedAt": "2026-12-09T06:01:59.490Z",
+  "sourceObservedAt": "2026-12-09T06:01:59.490Z",
+  "lastSuccessAt": "2026-12-09T06:01:59.490Z",
   "health": "healthy",
   "events": [
     {
@@ -47,6 +47,42 @@
     }
   ],
   "chatter": [
+    {
+      "day": "2026-12-08",
+      "who": "euphonia",
+      "topic": "rooms",
+      "n": 31
+    },
+    {
+      "day": "2026-12-08",
+      "who": "polymath",
+      "topic": "seats",
+      "n": 2280
+    },
+    {
+      "day": "2026-12-08",
+      "who": "codex",
+      "topic": "seats",
+      "n": 1321
+    },
+    {
+      "day": "2026-12-08",
+      "who": "claude",
+      "topic": "seats",
+      "n": 839
+    },
+    {
+      "day": "2026-12-08",
+      "who": "stagehand",
+      "topic": "red",
+      "n": 43
+    },
+    {
+      "day": "2026-12-08",
+      "who": "euphonia",
+      "topic": "noanswer",
+      "n": 2235
+    },
     {
       "day": "2026-12-07",
       "who": "euphonia",
@@ -298,54 +334,6 @@
       "who": "euphonia",
       "topic": "noanswer",
       "n": 1579
-    },
-    {
-      "day": "2026-12-01",
-      "who": "euphonia",
-      "topic": "merged",
-      "n": 2
-    },
-    {
-      "day": "2026-12-01",
-      "who": "euphonia",
-      "topic": "rooms",
-      "n": 27
-    },
-    {
-      "day": "2026-12-01",
-      "who": "claude",
-      "topic": "seats",
-      "n": 1144
-    },
-    {
-      "day": "2026-12-01",
-      "who": "polymath",
-      "topic": "seats",
-      "n": 1017
-    },
-    {
-      "day": "2026-12-01",
-      "who": "codex",
-      "topic": "seats",
-      "n": 818
-    },
-    {
-      "day": "2026-12-01",
-      "who": "stagehand",
-      "topic": "red",
-      "n": 13
-    },
-    {
-      "day": "2026-12-01",
-      "who": "euphonia",
-      "topic": "refused",
-      "n": 3
-    },
-    {
-      "day": "2026-12-01",
-      "who": "euphonia",
-      "topic": "noanswer",
-      "n": 949
     }
   ]
 }
