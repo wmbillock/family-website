@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T06:02:25.277Z",
-  "sourceObservedAt": "2026-12-10T06:02:25.277Z",
-  "lastSuccessAt": "2026-12-10T06:02:25.277Z",
+  "generatedAt": "2026-12-10T08:55:32.511Z",
+  "sourceObservedAt": "2026-12-10T08:55:32.511Z",
+  "lastSuccessAt": "2026-12-10T08:55:32.511Z",
   "health": "healthy",
   "events": [
     {
@@ -28,16 +28,6 @@
     {
       "eventId": "73b42de5104a5898951d478b1392b749a0e8ee90b36563ffa2dfe001c04dce17",
       "occurredAt": "2026-11-11T22:59:18.000Z",
-      "project": "website",
-      "agent": "automation",
-      "action": "checks_passed",
-      "verification": "tested",
-      "provenance": "verified-source-receipt",
-      "summary": "🧪 website checks passed. the green is load-bearing. nobody breathe. 🟢"
-    },
-    {
-      "eventId": "ac2af6832b7a0709dd5b24f92ba5a6c51d469b0635dba65e06adcdbe5634f1bd",
-      "occurredAt": "2026-11-10T08:52:17.000Z",
       "project": "website",
       "agent": "automation",
       "action": "checks_passed",
