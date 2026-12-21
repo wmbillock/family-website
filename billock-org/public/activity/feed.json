@@ -1,21 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T06:03:48.921Z",
-  "sourceObservedAt": "2026-12-21T06:03:48.921Z",
-  "lastSuccessAt": "2026-12-21T06:03:48.921Z",
-  "health": "healthy",
-  "events": [
-    {
-      "eventId": "917c6c54a86b7f1a60e2e07782b9011b1d56c3e38bf2d1d6ad4869bdc502ad2b",
-      "occurredAt": "2026-11-21T17:50:52.000Z",
-      "project": "website",
-      "agent": "automation",
-      "action": "checks_passed",
-      "verification": "tested",
-      "provenance": "verified-source-receipt",
-      "summary": "🧪 website checks passed. the green is load-bearing. nobody breathe. 🟢"
-    }
-  ],
+  "generatedAt": "2026-12-21T17:52:59.970Z",
+  "sourceObservedAt": null,
+  "lastSuccessAt": null,
+  "health": "offline",
+  "events": [],
   "chatter": [
     {
       "day": "2026-12-20",
