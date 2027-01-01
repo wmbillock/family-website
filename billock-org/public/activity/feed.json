@@ -1,11 +1,47 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T06:02:05.875Z",
+  "generatedAt": "2027-01-01T06:00:27.039Z",
   "sourceObservedAt": null,
   "lastSuccessAt": null,
   "health": "offline",
   "events": [],
   "chatter": [
+    {
+      "day": "2026-12-31",
+      "who": "euphonia",
+      "topic": "rooms",
+      "n": 1
+    },
+    {
+      "day": "2026-12-31",
+      "who": "codex",
+      "topic": "seats",
+      "n": 558
+    },
+    {
+      "day": "2026-12-31",
+      "who": "tiny",
+      "topic": "seats",
+      "n": 51
+    },
+    {
+      "day": "2026-12-31",
+      "who": "polymath",
+      "topic": "seats",
+      "n": 32
+    },
+    {
+      "day": "2026-12-31",
+      "who": "euphonia",
+      "topic": "refused",
+      "n": 9
+    },
+    {
+      "day": "2026-12-31",
+      "who": "euphonia",
+      "topic": "noanswer",
+      "n": 956
+    },
     {
       "day": "2026-12-30",
       "who": "codex",
@@ -215,42 +251,6 @@
       "who": "euphonia",
       "topic": "noanswer",
       "n": 1423
-    },
-    {
-      "day": "2026-12-24",
-      "who": "euphonia",
-      "topic": "rooms",
-      "n": 2
-    },
-    {
-      "day": "2026-12-24",
-      "who": "codex",
-      "topic": "seats",
-      "n": 516
-    },
-    {
-      "day": "2026-12-24",
-      "who": "polymath",
-      "topic": "seats",
-      "n": 117
-    },
-    {
-      "day": "2026-12-24",
-      "who": "claude",
-      "topic": "seats",
-      "n": 47
-    },
-    {
-      "day": "2026-12-24",
-      "who": "euphonia",
-      "topic": "refused",
-      "n": 11
-    },
-    {
-      "day": "2026-12-24",
-      "who": "euphonia",
-      "topic": "noanswer",
-      "n": 1408
     }
   ]
 }
